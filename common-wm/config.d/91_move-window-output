@@ -1,0 +1,2 @@
+## Modify // Move Window to Next Screen // <> \ ##
+bindsym $mod+backslash exec --no-startup-id ~/.config/regolith3/scripts/move-window-output

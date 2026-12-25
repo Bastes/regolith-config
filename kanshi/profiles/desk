@@ -1,0 +1,5 @@
+# Two AOC Q27G2WG4 side by side, matched by serial (connector names change)
+profile desk {
+	output "AOC Q27G2WG4 0x0000B1DA" position 0,0
+	output "AOC Q27G2WG4 0x0000ACB4" position 2560,0
+}

@@ -1,4 +1,11 @@
-regolith.wallpaper.file: /usr/share/backgrounds/Fuji_san_by_amaral.png
-regolith.lockscreen.wallpaper.file: /usr/share/backgrounds/Fuji_san_by_amaral.png
 regolith.look.path: /usr/share/regolith-look/gruvbox
 wm.gaps.inner.size: 0
+
+! Sway refuses the proprietary NVIDIA driver without --unsupported-gpu
+regolith.sway.unsupported_gpu: true
+!regolith.wallpaper.file: /usr/share/backgrounds/iryge-Anomaly.png
+!regolith.lockscreen.wallpaper.file: /usr/share/backgrounds/iryge-Anomaly.png
+!regolith.wallpaper.options: zoom
+!regolith.lockscreen.wallpaper.options: zoom
+regolith.wallpaper.options: zoom
+regolith.lockscreen.wallpaper.options: zoom

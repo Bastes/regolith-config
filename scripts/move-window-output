@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Move the focused window to the next screen (left to right, wrapping) and
+# follow it. Works in i3 and sway: sway's "move container to output" has no
+# "next", so the next output is worked out here.
+set -euo pipefail
+
+current=$(i3-msg -t get_workspaces | jq -r '.[] | select(.focused) | .output')
+
+mapfile -t outputs < <(
+  i3-msg -t get_outputs | jq -r '
+    [.[] | select(.active)] | sort_by(.rect.x, .rect.y) | .[].name'
+)
+
+n=${#outputs[@]}
+(( n < 2 )) && exit 0
+
+next=${outputs[0]}
+for (( i = 0; i < n; i++ )); do
+  if [[ "${outputs[i]}" == "$current" ]]; then
+    next=${outputs[(i + 1) % n]}
+    break
+  fi
+done
+
+i3-msg -q "move container to output \"$next\"; focus output \"$next\""

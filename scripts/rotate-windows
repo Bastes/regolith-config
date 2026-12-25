@@ -8,11 +8,12 @@ set -euo pipefail
 direction="${1:-forward}"
 
 # Tiled leaf windows of the focused workspace, in tree (layout) order.
-# Only .nodes is walked (never .floating_nodes), so floating windows stay put.
+# A window has .window in i3 (X11 id) and .pid in sway (Wayland windows have
+# no X11 id). Only .nodes is walked (never .floating_nodes), so floating windows stay put.
 mapfile -t ids < <(
   i3-msg -t get_tree | jq -r '
     def leaves:
-      if (.nodes | length) == 0 then select(.window != null)
+      if (.nodes | length) == 0 then select(.window != null or .pid != null)
       else .nodes[] | leaves end;
     first(.. | objects
           | select(.type == "workspace" and any(.. | objects; .focused? == true)))
